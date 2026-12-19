@@ -103,13 +103,13 @@ legend { padding: 0 0 16px; }
 .saved-image img { width: 100%; max-height: 210px; display: block; object-fit: cover; }
 .saved-image p { color: var(--muted); font-size: .9rem; }
 .photo-queue { display: grid; gap: 8px; }
-.queued-photo { min-height: 72px; padding: 8px; display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 12px; border: 1px solid var(--line); background: white; cursor: grab; }
+.queued-photo { padding: 16px; display: grid; gap: 12px; border: 1px solid var(--line); background: white; cursor: grab; }
 .queued-photo.dragging { opacity: .5; cursor: grabbing; }
-.queued-photo img { width: 54px; height: 54px; display: block; object-fit: cover; }
+.queued-photo img { width: 100%; height: 210px; display: block; object-fit: cover; }
 .queued-photo-details { min-width: 0; display: grid; gap: 2px; }
 .queued-photo-details span { color: #6a7550; font: 500 .62rem 'DM Mono', monospace; letter-spacing: .04em; text-transform: uppercase; }
 .queued-photo-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; font-weight: 500; }
-.queued-photo-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.queued-photo-controls { display: flex; flex-wrap: wrap; gap: 12px; }
 .queued-photo-controls .text-button:disabled { opacity: .38; cursor: not-allowed; }
 .text-button { padding: 0; border: 0; color: #59613f; background: none; cursor: pointer; font: 500 .68rem 'DM Mono', monospace; letter-spacing: .04em; text-transform: uppercase; }
 .text-button.danger { color: var(--danger); }
@@ -167,9 +167,7 @@ legend { padding: 0 0 16px; }
   .feed-row-grid { grid-template-columns: 1fr; }
   .feed-row-grid .wide-field { grid-column: auto; }
   .remove-feed { justify-self: start; }
-  .queued-photo { grid-template-columns: 46px minmax(0, 1fr); }
-  .queued-photo img { width: 46px; height: 46px; }
-  .queued-photo-controls { grid-column: 1 / -1; justify-content: flex-start; }
+  .queued-photo img { height: 180px; }
   .rich-toolbar { align-items: stretch; }
   .toolbar-group + .toolbar-group, .editor-view-switcher { padding-left: 0; border-left: 0; }
   .editor-view-switcher { width: 100%; margin-left: 0; padding-top: 7px; border-top: 1px solid var(--line); }

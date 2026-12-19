@@ -65,13 +65,13 @@ function renderPhotoQueue() {
     const earlier = document.createElement('button');
     earlier.type = 'button';
     earlier.className = 'text-button';
-    earlier.textContent = 'Move earlier';
+    earlier.textContent = 'Move up';
     earlier.disabled = index === 0;
     earlier.addEventListener('click', () => moveQueuedPhoto(index, index - 1));
     const later = document.createElement('button');
     later.type = 'button';
     later.className = 'text-button';
-    later.textContent = 'Move later';
+    later.textContent = 'Move down';
     later.disabled = index === queuedPhotos.length - 1;
     later.addEventListener('click', () => moveQueuedPhoto(index, index + 1));
     controls.append(earlier, later);
