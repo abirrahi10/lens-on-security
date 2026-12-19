@@ -118,12 +118,11 @@
               <button class="text-button" type="submit" formaction="{{ url_for('delete_image', draft_id=draft.id, filename=image.filename) }}" formnovalidate>Remove</button>
             </div>
           {% endfor %}
-          <div id="image-uploads">
-            <div class="image-upload">
-              <label><span>Choose photographs</span><input type="file" name="image_file" accept="image/jpeg,image/png,image/webp" multiple></label>
-            </div>
+          <div class="image-upload">
+            <label><span>Choose photographs</span><input type="file" name="image_file" accept="image/jpeg,image/png,image/webp" multiple data-photo-input></label>
+            <div class="photo-queue" data-photo-queue aria-live="polite"></div>
           </div>
-          <small>Select one or more photographs. Images are resized and EXIF metadata, including GPS data, is removed.</small>
+          <small>Select one or more photographs, then drag them into order before saving. Images are resized and EXIF metadata, including GPS data, is removed.</small>
         </fieldset>
       </aside>
     </div>

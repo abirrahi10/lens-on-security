@@ -16,6 +16,93 @@ titleInput?.addEventListener('input', () => {
     .slice(0, 80);
 });
 
+const photoInput = document.querySelector('[data-photo-input]');
+const photoQueue = document.querySelector('[data-photo-queue]');
+let queuedPhotos = [];
+let draggingPhotoIndex = null;
+
+function syncPhotoInput() {
+  if (!photoInput || !window.DataTransfer) return;
+  const transfer = new DataTransfer();
+  queuedPhotos.forEach((file) => transfer.items.add(file));
+  photoInput.files = transfer.files;
+}
+
+function moveQueuedPhoto(fromIndex, toIndex) {
+  if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0 || toIndex >= queuedPhotos.length) return;
+  const [photo] = queuedPhotos.splice(fromIndex, 1);
+  queuedPhotos.splice(toIndex, 0, photo);
+  syncPhotoInput();
+  renderPhotoQueue();
+}
+
+function renderPhotoQueue() {
+  if (!photoQueue) return;
+  photoQueue.replaceChildren();
+
+  queuedPhotos.forEach((file, index) => {
+    const item = document.createElement('div');
+    item.className = 'queued-photo';
+    item.draggable = true;
+    item.dataset.photoIndex = String(index);
+
+    const preview = document.createElement('img');
+    const previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
+    preview.alt = '';
+    preview.addEventListener('load', () => URL.revokeObjectURL(previewUrl), { once: true });
+
+    const details = document.createElement('div');
+    details.className = 'queued-photo-details';
+    const order = document.createElement('span');
+    order.textContent = `Photo ${index + 1}`;
+    const name = document.createElement('strong');
+    name.textContent = file.name;
+    details.append(order, name);
+
+    const controls = document.createElement('div');
+    controls.className = 'queued-photo-controls';
+    const earlier = document.createElement('button');
+    earlier.type = 'button';
+    earlier.className = 'text-button';
+    earlier.textContent = 'Move earlier';
+    earlier.disabled = index === 0;
+    earlier.addEventListener('click', () => moveQueuedPhoto(index, index - 1));
+    const later = document.createElement('button');
+    later.type = 'button';
+    later.className = 'text-button';
+    later.textContent = 'Move later';
+    later.disabled = index === queuedPhotos.length - 1;
+    later.addEventListener('click', () => moveQueuedPhoto(index, index + 1));
+    controls.append(earlier, later);
+
+    item.append(preview, details, controls);
+    item.addEventListener('dragstart', (event) => {
+      draggingPhotoIndex = index;
+      item.classList.add('dragging');
+      event.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', () => {
+      draggingPhotoIndex = null;
+      item.classList.remove('dragging');
+    });
+    item.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+    });
+    item.addEventListener('drop', (event) => {
+      event.preventDefault();
+      if (draggingPhotoIndex !== null) moveQueuedPhoto(draggingPhotoIndex, index);
+    });
+    photoQueue.append(item);
+  });
+}
+
+photoInput?.addEventListener('change', () => {
+  queuedPhotos = Array.from(photoInput.files);
+  renderPhotoQueue();
+});
+
 const richEditor = document.querySelector('[data-rich-editor]');
 const bodyEditor = richEditor?.querySelector('[data-body-editor]');
 const previewPane = richEditor?.querySelector('[data-rich-preview]');
