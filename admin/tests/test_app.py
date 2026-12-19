@@ -50,7 +50,6 @@ class PublisherTests(unittest.TestCase):
             "sources": "https://example.com/source",
             "body": "A useful paragraph.",
             "image_file": (image, "photo.png"),
-            "image_alt": "A green test image",
             "action": "save",
         }
 
@@ -366,11 +365,23 @@ The published article body.
         self.assertEqual(len(drafts), 1)
         self.assertEqual(drafts[0]["slug"], "a-new-lens")
         self.assertEqual(len(drafts[0]["images"]), 1)
+        self.assertEqual(drafts[0]["images"][0]["alt"], "Photograph for A New Lens")
         saved = publisher.draft_path(drafts[0]["id"]) / "images" / drafts[0]["images"][0]["filename"]
         self.assertTrue(saved.is_file())
         with Image.open(saved) as result:
             self.assertEqual(result.format, "JPEG")
             self.assertFalse(result.getexif())
+
+    def test_new_article_uses_one_multi_photo_picker_without_alt_text_fields(self):
+        response = self.client.get(
+            "/admin/new",
+            environ_base={"REMOTE_ADDR": "192.168.4.20"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'name="image_file"', response.data)
+        self.assertIn(b"multiple", response.data)
+        self.assertNotIn(b'name="image_alt"', response.data)
 
     def test_private_draft_and_images_can_be_deleted(self):
         self.client.post(

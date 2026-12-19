@@ -493,18 +493,14 @@ def form_values(existing: dict | None = None) -> tuple[dict, list[str]]:
 
 def save_uploaded_images(draft: dict) -> list[str]:
     files = request.files.getlist("image_file")
-    alt_values = request.form.getlist("image_alt")
     errors = []
     image_dir = draft_path(draft["id"]) / "images"
     image_dir.mkdir(parents=True, exist_ok=True)
 
-    for index, upload in enumerate(files):
+    for upload in files:
         if not upload or not upload.filename:
             continue
-        alt = alt_values[index].strip() if index < len(alt_values) else ""
-        if not alt:
-            errors.append(f"Add alternative text for {upload.filename}.")
-            continue
+        alt = f"Photograph for {draft.get('title') or 'Lens on Security'}"
         upload.stream.seek(0, os.SEEK_END)
         size = upload.stream.tell()
         upload.stream.seek(0)

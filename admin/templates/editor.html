@@ -115,18 +115,15 @@
           {% for image in draft.images or [] %}
             <div class="saved-image">
               <img src="{{ url_for('draft_image', draft_id=draft.id, filename=image.filename) }}" alt="{{ image.alt }}">
-              <p>{{ image.alt }}</p>
               <button class="text-button" type="submit" formaction="{{ url_for('delete_image', draft_id=draft.id, filename=image.filename) }}" formnovalidate>Remove</button>
             </div>
           {% endfor %}
           <div id="image-uploads">
             <div class="image-upload">
-              <label><span>Choose photograph</span><input type="file" name="image_file" accept="image/jpeg,image/png,image/webp"></label>
-              <label><span>Alternative text</span><textarea name="image_alt" rows="2" placeholder="Describe what is visible"></textarea></label>
+              <label><span>Choose photographs</span><input type="file" name="image_file" accept="image/jpeg,image/png,image/webp" multiple></label>
             </div>
           </div>
-          <button class="text-button" type="button" id="add-image">+ Add another photograph</button>
-          <small>Images are resized and EXIF metadata, including GPS data, is removed.</small>
+          <small>Select one or more photographs. Images are resized and EXIF metadata, including GPS data, is removed.</small>
         </fieldset>
       </aside>
     </div>
