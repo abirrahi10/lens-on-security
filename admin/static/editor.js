@@ -74,7 +74,16 @@ function renderPhotoQueue() {
     later.textContent = 'Move down';
     later.disabled = index === queuedPhotos.length - 1;
     later.addEventListener('click', () => moveQueuedPhoto(index, index + 1));
-    controls.append(earlier, later);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'text-button danger';
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', () => {
+      queuedPhotos.splice(index, 1);
+      syncPhotoInput();
+      renderPhotoQueue();
+    });
+    controls.append(earlier, later, remove);
 
     item.append(preview, details, controls);
     item.addEventListener('dragstart', (event) => {

@@ -383,6 +383,7 @@ The published article body.
         self.assertIn(b"multiple", response.data)
         self.assertIn(b"data-photo-queue", response.data)
         self.assertIn(b"drag them into order", response.data)
+        self.assertIn(b"Choose photographs", response.data)
         self.assertNotIn(b'name="image_alt"', response.data)
 
     def test_private_draft_and_images_can_be_deleted(self):
